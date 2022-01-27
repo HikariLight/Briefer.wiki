@@ -4,6 +4,8 @@ We don't alter or rephrase the text, we merely extract whole sentences that are 
 
 ## How it works:
 
+![Diagram of the summarisation algorithm](https://i.imgur.com/PrzgIHx.png)
+
 ### Step 1: Tokenise the text
 
 Break up the original text into a list of words.
