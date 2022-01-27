@@ -1,0 +1,1 @@
+![Diagram of the project's architecture](https://i.imgur.com/f8fBU8n.png)
