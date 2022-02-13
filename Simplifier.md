@@ -11,12 +11,37 @@ The entire processing of the HTML code is done through regular expressions.
 ### Step 1 : Removing meta-character
 
 We start by replacing layout meta-characters like line breaks (`\n`) or tabs (`\t`) by an empty string : 
+
 `/(\n|\t)*/g`
 
-### Step 2 : 
+### Step 2 : Removing unwanted contents
 
-### Step 3 : 
+We remove some specific HTML tag (`head`, `header`, `footer`) that we are sure we don't need : 
 
-### Step 4 : 
+`/<\s*(head|header|footer)[^>]*>((.|\n)*?)<\s*\/\s*(head|header|footer)[^>]*>/g`
 
-### Step 5 : 
+### Step 3 : Extract important contents
+
+We extract the HTML tags we want to use for the rest of the process : 
+
+`/(<\\s*(p(?![a-z])|h[0-9]+)[^>]*>((.|\n)*?)<\\s*\\/\\s*(p(?![a-z])|h[0-9]+)[^>]*>)|<\\s*img[^>]*>/g`
+
+### Step 4 : Removing attributes
+
+The objective of this part is to remove all the attributes of the HTML tags, except the attributes `src` and `alt` which will be useful for the images : 
+
+`/([a-z]+)\\s*=\\s*("|\')[^("|\')]*\\n*("|\')/g`
+
+The replace function, allows to use a callback function to perform a particular action depending on the selected attribute. 
+
+### Step 5 : Removing tag inside tag
+
+The idea behind this step is to remove any tag that is a child of another tag in order to facilitate the processing of the HTML code. The tags concerned are mainly `<strong>`, `<i>`, `<b>`, or `<a>`. 
+
+To do this we detect the opening of two tags without any of them being closed, and then delete them : 
+
+`/<\s*[^>]*\s*>((.|\n)*?)<\s*\/\s*[^>]*>/i`
+
+### Step 6 : Create list of dictionary
+
+At each title (involving the change of part) a new dictionary is created under the form : `'tag' : 'content'`.
