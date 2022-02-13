@@ -7,7 +7,7 @@ To extract the necessary information from a web page, we use the APIs provided b
 
 ## How it works
 
-![Diagram reader](https://imgur.com/a/5AKJV3v)
+![Diagram reader](https://i.imgur.com/wZEchDQ.png)
 
 ### Step 1 : Get current tab
 
