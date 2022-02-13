@@ -10,8 +10,7 @@ The entire processing of the HTML code is done through regular expressions.
 
 ### Step 1 : Removing meta-character
 
-We start by replacing layout meta-characters like line breaks (`\n`) or tabs (`\t`) by an empty string.
-
+We start by replacing layout meta-characters like line breaks (`\n`) or tabs (`\t`) by an empty string : 
 `/(\n|\t)*/g`
 
 ### Step 2 : 
