@@ -9,15 +9,15 @@ To extract the necessary information from a web page, we use the APIs provided b
 
 ![Diagram reader](https://imgur.com/a/BtvR6KD)
 
-### Step 1 : get current tab
+### Step 1 : Get current tab
 
 We use the `chrome.tabs.query()` API to extract the active tab that the user wants to process. 
 
-### Step 2 : get html code
+### Step 2 : Get HTML code
 
-We use the `chrome.scripting.executeScript()` API to execute the html code retrieval function. 
+We use the `chrome.scripting.executeScript()` API to execute the HTML code retrieval function. 
 
-### Step 3 : store informations
+### Step 3 : Store information
 
-We create a dictionnary to store all information related to the web page consulted by the user (title, url, icon, html code, modification date, creation date, language).
+We create a dictionary to store all information related to the web page consulted by the user (title, url, icon, HTML code, modification date, creation date, language).
 
