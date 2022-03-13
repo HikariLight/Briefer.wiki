@@ -15,7 +15,7 @@ We use the `chrome.tabs.query()` API to extract the active tab that the user wan
 
 ### Step 2 : Get HTML code
 
-We use the `chrome.scripting.executeScript()` API to execute the HTML code retrieval function. 
+We use the `fetch()` API to get the HTML code of the specified url. 
 
 ### Step 3 : Store information
 
