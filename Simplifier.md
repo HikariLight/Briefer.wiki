@@ -22,32 +22,26 @@ To then restructure the paragraphs and title :
 
 ### Step 2 : Processing
 
-We remove some specific HTML tag (`head`, `header`, `footer`) that we are sure we don't need : 
+#### Step 2.1 : Extract text node
 
-`/<\s*(head|header|footer)[^>]*>((.|\n)*?)<\s*\/\s*(head|header|footer)[^>]*>/g`
+We first start by extracting every node that doesn't contain children node into a list.
 
-### Step 3 : Extract important contents
+#### Step 2.2 : Scoring node
 
-We extract the HTML tags we want to use for the rest of the process : 
+We assign a score to each extracted node according to different parameters :
 
-`/(<\\s*(p(?![a-z])|h[0-9]+)[^>]*>((.|\n)*?)<\\s*\\/\\s*(p(?![a-z])|h[0-9]+)[^>]*>)|<\\s*img[^>]*>/g`
+- Difference between title and paragraph
+- Score commas
+- Score the number of characters
 
-### Step 4 : Removing attributes
+Then we define a threshold to select important content
 
-The objective of this part is to remove all the attributes of the HTML tags, except the attributes `src` and `alt` which will be useful for the images : 
+We also scoring images. If the image is close to an important content, it is selected.
 
-`/([a-z]+)\\s*=\\s*("|\')[^("|\')]*\\n*("|\')/g`
+### Step 3 : Post-processing
 
-The replace function, allows to use a callback function to perform a particular action depending on the selected attribute. 
+Post-processing is applied to the selected content to detect unexpected content. For example, titles without a paragraph (title sequence) are removed.
 
-### Step 5 : Removing tag inside tag
+### Step 4 : Data formatting
 
-The idea behind this step is to remove any tag that is a child of another tag in order to facilitate the processing of the HTML code. The tags concerned are mainly `<strong>`, `<i>`, `<b>`, or `<a>`. 
-
-To do this we detect the opening of two tags without any of them being closed, and then delete them : 
-
-`/<\s*[^>]*\s*>((.|\n)*?)<\s*\/\s*[^>]*>/i`
-
-### Step 6 : Create list of dictionary
-
-At each title (involving the change of part) a new dictionary is created under the form : `'tag' : 'content'`.
+The main content is formatted as a `[tag, content]` list. For each title encountered, a new list is created to divide the article into separate section.
