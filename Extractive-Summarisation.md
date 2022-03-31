@@ -1,10 +1,10 @@
 ## Basic idea
 
-We don't alter or rephrase the text, we merely extract whole sentences that are more meaningful than the others and present them as output.
+We don't alter or rephrase the text, we score each sentence in the input and extract the sentences that have the highest scores, i.e., the ones that are most meaningful.
 
 ## How it works:
 
-![Diagram of the summarisation algorithm](https://i.imgur.com/PrzgIHx.png)
+![Diagram of the summarisation algorithm](https://i.imgur.com/Jig86wr.png)
 
 ### Step 1: Tokenise the text
 
@@ -14,31 +14,27 @@ Break up the original text into a list of words.
 
 Go over the list of words and take out the most common words that aren't contextually meaningful. Ex: "To, For, a,".
 
-### Step 3: Weigh the words
+### Step 3: Map the Words
 
-Count the number of occurrences of each of the words.
+Organise all the words in a hash table, where the keys are the words and the values are the words' frequency.
 
 ### Step 4: Score the words
 
 Find the most frequent word.
-Divide the words' frequency by the most frequent word's count .
+Divide the words' frequency by the most frequent word's count.
 
 ### Step 5: Tokenise Sentences:
 
 Create a list of all sentences
 
-### Step 6: Filter Sentences:
+### Step 6: Score Sentences:
 
-Take out all the spaces and punctuation that might make the sentence's words unrecognisable by the wordsMap.
+Calculate the score of each sentence based on the word scores map created in step 4.
 
-### Step 7: Score Sentences:
+### Step 7: Calculate the threshold:
 
-Calculate weights of each sentence based on the words map created in step 4.
+We define the threshold as the average sentence score.
 
-### Step 8: Calculate Average Score:
+### Step 8: Extract Sentences:
 
-Calculate the average sentence score.
-
-### Step 9: Extract Sentences:
-
-Take all the sentences whose score is greater than the average score.
+Include the sentences whose score is greater than the threshold in the summary.
